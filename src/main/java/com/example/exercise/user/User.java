@@ -1,6 +1,7 @@
 package com.example.exercise.user;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
 import lombok.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -23,6 +24,9 @@ public class User implements UserDetails {
     private Long id;
 
     @Column(unique = true, nullable = false)
+    private String username;
+
+    @Column(unique = true, nullable = false)
     private String email;
 
     @Column(nullable = false)
@@ -31,9 +35,13 @@ public class User implements UserDetails {
     @Enumerated(EnumType.STRING)
     private Role role;
 
-
+    @Min(value = 0)
     private Double weight;
+
+    @Min(value = 0)
     private Double height;
+
+    @Min(value = 0)
     private Integer age;
 
     @Enumerated(EnumType.STRING)

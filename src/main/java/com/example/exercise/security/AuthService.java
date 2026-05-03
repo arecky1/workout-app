@@ -27,6 +27,7 @@ public class AuthService implements UserDetailsService {
 
     public AuthResponse register(RegisterRequest request) {
         User user = User.builder()
+                .username(request.getUsername())
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
                 .role(Role.ROLE_USER)
@@ -38,7 +39,7 @@ public class AuthService implements UserDetailsService {
     }
 
     public AuthResponse login(LoginRequest request) {
-        User user = (User) loadUserByUsername(request.getEmail());
+        User user = (User) loadUserByUsername(request.getUsername());
 
         if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
             throw new BadCredentialsException("Nieprawidłowe hasło");
